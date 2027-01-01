@@ -1,13 +1,20 @@
 name: Repository Variables Demo
 
 on:
-  push
+  push:
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   demo:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Read Repository Variable
+        env:
+          APP_NAME: ${{ vars.APP_NAME }}
         run: |
-          echo "${{ vars.APP_NAME }}"    # ye secrets and variables mai define kiya hua h sidha wha se value uthaywga
+          printf '%s\n' "$APP_NAME"
